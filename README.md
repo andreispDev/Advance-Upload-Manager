@@ -56,20 +56,6 @@ platform/
 - Chalk
 - Dotenv
 
-### Shared Package
-
-Used for:
-
-- TypeScript Types
-- Interfaces
-- Enums
-- Constants
-- Validation Schemas
-
-Shared between frontend and backend to prevent duplication.
-
----
-
 # Features
 
 ## Frontend
