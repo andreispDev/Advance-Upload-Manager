@@ -11,7 +11,6 @@ platform/
 │
 ├── client/          # React Frontend
 ├── server/          # Express API
-├── shared/          # Shared Types & Utilities
 │
 ├── package.json
 ├── README.md
