@@ -113,12 +113,6 @@ platform/
 │   │   ├── app.ts
 │   │   └── server.ts
 │
-├── shared/
-│   ├── types/
-│   ├── constants/
-│   ├── schemas/
-│   └── index.ts
-│
 └── README.md
 ```
 
@@ -191,10 +185,6 @@ http://localhost:5000
 ```
 
 ---
-
-# Shared Package
-
-The shared package contains reusable code for both frontend and backend.
 
 Example:
 
