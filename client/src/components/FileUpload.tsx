@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import type { ChangeEvent, DragEvent } from "react";
 import { toast } from "react-hot-toast";
 import { UploadCloud, X, File as FileIcon, Loader2 } from "lucide-react";
 
@@ -18,13 +19,14 @@ export default function FileUpload() {
     addFiles(e.target.files);
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     setIsDragging(false);
+
     if (uploading) return;
+
     addFiles(e.dataTransfer.files);
   };
-
   const removeFile = (index: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   };
