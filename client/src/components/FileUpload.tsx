@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { ChangeEvent, DragEvent } from "react";
+import type { DragEvent } from "react";
 import { toast } from "react-hot-toast";
 import { UploadCloud, X, File as FileIcon, Loader2 } from "lucide-react";
 
