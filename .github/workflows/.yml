@@ -4,44 +4,40 @@ on:
   push:
     branches:
       - main
-
+      - master
   pull_request:
-    branches:
-      - main
 
 jobs:
-  client:
+  build:
     runs-on: ubuntu-latest
 
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install Client Dependencies
-        working-directory: ./client 
-        run: npm install
-
-      - name: Build Client
-        working-directory: ./client
-        run: npm run build
-
-  server:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20]
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
+          cache: npm
 
-      - name: Install Server Dependencies
-        working-directory: ./server
-        run: npm install
+      - name: Install root dependencies
+        run: npm ci
 
-      - name: Build Server
-        working-directory: ./server
+      - name: Install client dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Build project
         run: npm run build
